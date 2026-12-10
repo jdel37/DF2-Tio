@@ -1,16 +1,19 @@
 import { MetadataRoute } from 'next';
-import { posts } from '@/content/posts';
+import { absoluteImage, listBlogPosts } from '@/content/blog';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = 'https://www.d2fgestion.com';
     const now = new Date().toISOString();
 
+    const posts = await listBlogPosts('es');
     const blogPosts: MetadataRoute.Sitemap = posts.map((post) => ({
         url: `${baseUrl}/blog/${post.slug}`,
         lastModified: post.dateModified,
         changeFrequency: 'monthly',
         priority: 0.7,
-        images: [`${baseUrl}${post.image}`],
+        images: [absoluteImage(post.image, baseUrl)],
     }));
 
     return [

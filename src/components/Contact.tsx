@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MapPin, Mail, Send, Instagram, Linkedin, Facebook, CheckCircle2, AlertCircle, Phone } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { APP_URL, appConnected } from '@/lib/d2f-app';
 
 const CleanInput = ({ label, name, type = "text", value, onChange, required = false }: {
   label: string; name: string; type?: string; value: string;
@@ -66,6 +67,8 @@ const Contact = () => {
     name: string; email: string; phone: string; company: string; message: string; service: string[];
   }>({ name: '', email: '', phone: '', company: '', message: '', service: [] });
 
+  const [consent, setConsent] = useState(false);
+  const [website, setWebsite] = useState(""); // campo trampa para robots
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState("");
 
@@ -87,6 +90,44 @@ const Contact = () => {
     setFormState('submitting');
     setErrorMessage("");
 
+    const done = () => {
+      setFormState('success');
+      setFormData({ name: '', email: '', phone: '', company: '', message: '', service: [] });
+      setConsent(false);
+      setTimeout(() => setFormState('idle'), 6000);
+    };
+    const options = [0, 1, 2, 3, 4, 5];
+    const selected = options.filter((i) => formData.service.includes(t(`contact.serviceOptions.${i}`)));
+
+    // 1) Bandeja de contactos de la app D2F
+    if (appConnected) {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const res = await fetch("/api/contacto", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            name: formData.name, email: formData.email, phone: formData.phone, company: formData.company,
+            message: formData.message, services: selected, serviceLabels: formData.service,
+            consent, website,
+            page: window.location.pathname,
+            utm: { source: params.get('utm_source'), medium: params.get('utm_medium'), campaign: params.get('utm_campaign') },
+          }),
+        });
+        if (res.ok) return done();
+        const data = await res.json().catch(() => ({})) as { fallback?: boolean; message?: string };
+        if (!data.fallback) {
+          setFormState('error');
+          setErrorMessage(data.message ?? "Revisa los datos e intenta nuevamente.");
+          return;
+        }
+      } catch {
+        // Sin conexión con la app: se usa el envío por correo
+      }
+    }
+    if (website) return done();
+
+    // 2) Respaldo: envío por correo, como antes
     try {
       const response = await fetch("https://formsubmit.co/ajax/d2fgestion@gmail.com", {
         method: "POST",
@@ -101,9 +142,7 @@ const Contact = () => {
       });
 
       if (response.ok) {
-        setFormState('success');
-        setFormData({ name: '', email: '', phone: '', company: '', message: '', service: [] });
-        setTimeout(() => setFormState('idle'), 6000);
+        done();
       } else {
         setFormState('error');
         setErrorMessage("Hubo un error al enviar el mensaje. Por favor intenta nuevamente.");
@@ -334,6 +373,35 @@ const Contact = () => {
                       required
                     />
                   </div>
+
+                  {/* Campo trampa: invisible para las personas */}
+                  <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                    <label htmlFor="website">Sitio web</label>
+                    <input id="website" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                  </div>
+
+                  {/* Autorización de datos (Ley 1581 de 2012) */}
+                  <label className="flex items-start gap-3 mb-6 cursor-pointer text-xs text-gray-600 leading-relaxed">
+                    <input
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      required
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-[#1E76B8]"
+                    />
+                    <span>
+                      {t("contact.form.consent")}{" "}
+                      <a
+                        href={appConnected ? `${APP_URL}/politica-datos` : "mailto:d2fgestion@gmail.com"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#1E76B8] underline underline-offset-2"
+                      >
+                        {t("contact.form.policy")}
+                      </a>
+                      <span className="text-[#DF1021] ml-0.5">*</span>
+                    </span>
+                  </label>
 
                   {formState === 'error' && (
                     <div className="mb-6 p-4 rounded-2xl bg-red-50 text-[#DF1021] text-sm flex items-start gap-3 border border-red-100">

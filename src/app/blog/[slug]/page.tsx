@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
-import { posts, getLocalizedPost, getLocalizedPosts, type Block, type SupportedLocale } from '@/content/posts';
+import { posts, type Block, type SupportedLocale } from '@/content/posts';
+import { absoluteImage, findBlogPost, relatedBlogPosts } from '@/content/blog';
 
 const baseUrl = 'https://www.d2fgestion.com';
 
@@ -18,6 +19,10 @@ async function getServerLocale(): Promise<SupportedLocale> {
     return acceptLanguage.toLowerCase().startsWith('en') ? 'en' : 'es';
 }
 
+// Los artículos nuevos de la app aparecen sin volver a publicar la web
+export const revalidate = 600;
+export const dynamicParams = true;
+
 export function generateStaticParams() {
     return posts.map((p) => ({ slug: p.slug }));
 }
@@ -25,7 +30,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
     const { slug } = await params;
     const locale = await getServerLocale();
-    const post = getLocalizedPost(slug, locale);
+    const post = await findBlogPost(slug, locale);
     if (!post) return {};
 
     const url = `${baseUrl}/blog/${post.slug}`;
@@ -102,11 +107,11 @@ function renderBlock(block: Block, i: number, locale: SupportedLocale) {
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const locale = await getServerLocale();
-    const post = getLocalizedPost(slug, locale);
+    const post = await findBlogPost(slug, locale);
     if (!post) notFound();
 
     const url = `${baseUrl}/blog/${post.slug}`;
-    const related = getLocalizedPosts(locale).filter((p) => p.slug !== post.slug).slice(0, 2);
+    const related = await relatedBlogPosts(post.slug, locale);
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -116,7 +121,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 '@id': `${url}#article`,
                 headline: post.title,
                 description: post.description,
-                image: `${baseUrl}${post.image}`,
+                image: absoluteImage(post.image, baseUrl),
                 datePublished: post.datePublished,
                 dateModified: post.dateModified,
                 inLanguage: locale === 'en' ? 'en-US' : 'es-ES',

@@ -3,7 +3,8 @@ import { cookies, headers } from 'next/headers';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
-import { getLocalizedPosts, type SupportedLocale } from '@/content/posts';
+import { type SupportedLocale } from '@/content/posts';
+import { absoluteImage, listBlogPosts } from '@/content/blog';
 
 const baseUrl = 'https://www.d2fgestion.com';
 
@@ -40,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function BlogIndex() {
     const locale = await getServerLocale();
-    const posts = getLocalizedPosts(locale);
+    const posts = await listBlogPosts(locale);
     const isEnglish = locale === 'en';
 
     const itemListJsonLd = {
@@ -56,7 +57,7 @@ export default async function BlogIndex() {
             url: `${baseUrl}/blog/${p.slug}`,
             datePublished: p.datePublished,
             dateModified: p.dateModified,
-            image: `${baseUrl}${p.image}`,
+            image: absoluteImage(p.image, baseUrl),
             description: p.description,
         })),
     };
