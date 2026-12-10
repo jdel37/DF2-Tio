@@ -175,7 +175,9 @@
             "services": "Servicio de Interés",
             "submit": "Enviar Mensaje",
             "successTitle": "¡Mensaje enviado!",
-            "successDesc": "Gracias por contactar a D2F Consulting. Nuestro equipo te responderá en menos de 24 horas."
+            "successDesc": "Gracias por contactar a D2F Consulting. Nuestro equipo te responderá en menos de 24 horas.",
+            "consent": "Autorizo a D2F a tratar mis datos para responder esta solicitud, según la",
+            "policy": "política de tratamiento de datos"
         },
         "info": {
             "title": "Información de Contacto",

@@ -1,7 +1,14 @@
+// Las portadas del blog vienen de la app D2F (ver src/lib/d2f-app.ts)
+const appUrl = (process.env.NEXT_PUBLIC_D2F_APP_URL ?? '').trim();
+const appImages = appUrl
+    ? [{ protocol: new URL(appUrl).protocol.replace(':', ''), hostname: new URL(appUrl).hostname, pathname: '/img/**' }]
+    : [];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     images: {
         formats: ['image/avif', 'image/webp'],
+        remotePatterns: appImages,
         deviceSizes: [640, 750, 828, 1080, 1200, 1920],
         imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
         qualities: [75, 80, 85],

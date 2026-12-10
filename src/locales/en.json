@@ -175,7 +175,9 @@
             "services": "Services of Interest",
             "submit": "Send Message",
             "successTitle": "Message Sent!",
-            "successDesc": "Thank you for contacting us. Our team will respond shortly."
+            "successDesc": "Thank you for contacting us. Our team will respond shortly.",
+            "consent": "I authorize D2F to process my data to answer this request, according to the",
+            "policy": "data processing policy"
         },
         "info": {
             "title": "Contact Information",
