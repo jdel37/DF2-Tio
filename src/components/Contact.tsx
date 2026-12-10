@@ -99,8 +99,8 @@ const Contact = () => {
     const options = [0, 1, 2, 3, 4, 5];
     const selected = options.filter((i) => formData.service.includes(t(`contact.serviceOptions.${i}`)));
 
-    // 1) Bandeja de contactos de la app D2F
-    if (appConnected) {
+    // 1) Servidor de la web: lo envía al correo de D2F y, si está conectada, a la app
+    {
       try {
         const params = new URLSearchParams(window.location.search);
         const res = await fetch("/api/contacto", {
@@ -131,6 +131,7 @@ const Contact = () => {
     try {
       const response = await fetch("https://formsubmit.co/ajax/d2fgestion@gmail.com", {
         method: "POST",
+        signal: AbortSignal.timeout(15000),
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({
           ...formData,
@@ -149,7 +150,7 @@ const Contact = () => {
       }
     } catch {
       setFormState('error');
-      setErrorMessage("Hubo un error de conexión. Por favor intenta nuevamente.");
+      setErrorMessage("No pudimos enviar tu mensaje en este momento. Escríbenos a d2fgestion@gmail.com o por WhatsApp.");
     }
   };
 
