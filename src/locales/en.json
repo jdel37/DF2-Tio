@@ -1,5 +1,6 @@
 {
     "navbar": {
+        "ingresar": "Sign in",
         "inicio": "Home",
         "servicios": "Services",
         "conocenos": "About Us",
