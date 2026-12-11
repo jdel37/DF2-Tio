@@ -11,6 +11,13 @@ const containerVariants: Variants = {
   visible: { transition: { staggerChildren: 0.18, delayChildren: 0.3 } },
 };
 
+// El título es el elemento más grande de la primera pantalla (LCP): se ve desde
+// el primer pintado y solo se desliza un poco, sin esperar a que cargue JS.
+const titleVariants: Variants = {
+  hidden: { y: 16 },
+  visible: { y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
 const itemVariants: Variants = {
   hidden: { opacity: 0, y: 36 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.75, ease: "easeOut" } },
@@ -65,7 +72,7 @@ export default function Hero() {
 
           {/* Title */}
           <motion.h1
-            variants={itemVariants}
+            variants={titleVariants}
             className="text-4xl tracking-tight sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.08] mb-4"
           >
             {t("hero.title")}

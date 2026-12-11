@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import dynamic from 'next/dynamic';
+import { MotionConfig } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Clients from '@/components/Clients';
@@ -61,6 +62,8 @@ export default function Home() {
     }, []);
 
     return (
+        // Respeta "reducir movimiento" del sistema (accesibilidad)
+        <MotionConfig reducedMotion="user">
         <main className="min-h-screen bg-white">
             <Navbar />
             <Hero />
@@ -69,7 +72,7 @@ export default function Home() {
                 <nav aria-label="Breadcrumb">
                     <ol itemScope itemType="https://schema.org/BreadcrumbList">
                         <li itemScope itemType="https://schema.org/ListItem" itemProp="itemListElement">
-                            <a itemProp="item" href="https://www.d2fgestion.com">
+                            <a itemProp="item" href="https://www.d2fgestion.com" tabIndex={-1}>
                                 <span itemProp="name">D2F Consulting Consultoría Empresarial Global</span>
                             </a>
                             <meta itemProp="position" content="1" />
@@ -107,5 +110,6 @@ export default function Home() {
                 </svg>
             </a>
         </main>
+        </MotionConfig>
     );
 }

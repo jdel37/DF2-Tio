@@ -126,7 +126,10 @@ const Clients = () => {
             onMouseLeave={() => setIsHovered(false)}
             onTouchStart={() => setIsHovered(true)}
             onTouchEnd={() => setIsHovered(false)}
-            className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-hide py-6 px-4 sm:px-8 snap-x snap-mandatory"
+            tabIndex={0}
+            role="region"
+            aria-label="Clientes"
+            className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-hide focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E76B8] py-6 px-4 sm:px-8 snap-x snap-mandatory"
             style={{ scrollBehavior: 'smooth' }}
           >
             {clients.map((client, idx) => (

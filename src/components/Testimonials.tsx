@@ -198,14 +198,17 @@ export default function Testimonials() {
               <ChevronLeft size={22} />
             </button>
 
-            <div className="flex gap-3">
+            <div className="flex gap-2">
               {testimonials.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => { setActiveIndex(idx); setProgress(0); }}
-                  className={`relative rounded-full transition-all duration-500 overflow-hidden ${idx === activeIndex ? "w-8 h-2.5 bg-[#DF1021]" : "w-2.5 h-2.5 bg-white/30 hover:bg-white/50"}`}
+                  className="group grid h-6 min-w-6 place-items-center px-1"
                   aria-label={`Ir al testimonio ${idx + 1}`}
-                />
+                  aria-current={idx === activeIndex}
+                >
+                  <span className={`block rounded-full transition-all duration-500 ${idx === activeIndex ? "w-8 h-2.5 bg-[#DF1021]" : "w-2.5 h-2.5 bg-white/30 group-hover:bg-white/50"}`} />
+                </button>
               ))}
             </div>
 

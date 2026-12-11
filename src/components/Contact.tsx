@@ -255,7 +255,7 @@ const Contact = () => {
                     <div>
                       <p className="text-white/50 text-xs font-semibold uppercase tracking-wider mb-0.5">{info.title}</p>
                       {info.link ? (
-                        <a href={info.link} className="text-white font-semibold text-sm hover:text-[#DF1021] transition-colors">
+                        <a href={info.link} className="inline-block py-1 text-white font-semibold text-sm hover:text-[#DF1021] transition-colors">
                           {info.detail}
                         </a>
                       ) : (
