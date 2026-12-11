@@ -193,11 +193,6 @@ const jsonLd = {
             name: 'D2F Consulting Consultoría Empresarial Global',
             inLanguage: ['es-ES', 'en-US'],
             publisher: { '@id': 'https://www.d2fgestion.com/#organization' },
-            potentialAction: {
-                '@type': 'SearchAction',
-                target: 'https://www.d2fgestion.com/?q={search_term_string}',
-                'query-input': 'required name=search_term_string',
-            },
         },
         // ── Persons ────────────────────────────────────────────────────
         {

@@ -229,7 +229,7 @@ const BusinessLines = () => {
                 </p>
 
                 <div>
-                  <h4 className="font-bold text-xs text-gray-400 mb-5 uppercase tracking-wider flex items-center gap-2">
+                  <h4 className="font-bold text-xs text-gray-500 mb-5 uppercase tracking-wider flex items-center gap-2">
                     <span className="w-4 h-px bg-[#DF1021]" />
                     {t('businessLines.servicesTitle')}
                   </h4>

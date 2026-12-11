@@ -128,13 +128,13 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3 text-white/60 text-sm">
                 <Mail size={16} className="text-[#DF1021] shrink-0" />
-                <a href="mailto:d2fgestion@gmail.com" className="hover:text-white transition-colors">
+                <a href="mailto:d2fgestion@gmail.com" className="inline-block py-1 hover:text-white transition-colors">
                   d2fgestion@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-3 text-white/60 text-sm">
                 <Phone size={16} className="text-[#DF1021] shrink-0" />
-                <a href="tel:+573102353201" className="hover:text-white transition-colors">
+                <a href="tel:+573102353201" className="inline-block py-1 hover:text-white transition-colors">
                   +57 310 2353201
                 </a>
               </li>
