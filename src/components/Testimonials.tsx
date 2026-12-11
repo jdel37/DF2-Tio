@@ -203,7 +203,7 @@ export default function Testimonials() {
                 <button
                   key={idx}
                   onClick={() => { setActiveIndex(idx); setProgress(0); }}
-                  className="group grid h-6 place-items-center px-0.5"
+                  className="group grid h-6 min-w-6 place-items-center px-1"
                   aria-label={`Ir al testimonio ${idx + 1}`}
                   aria-current={idx === activeIndex}
                 >

@@ -83,7 +83,7 @@ export default function BlogTeaser() {
                                 <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-1">{post.excerpt}</p>
                                 <Link
                                     href={`/blog/${post.slug}`}
-                                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E76B8] hover:gap-2.5 transition-all"
+                                    className="inline-flex items-center gap-1.5 py-2 text-sm font-bold text-[#1E76B8] hover:gap-2.5 transition-all"
                                 >
                                     Leer artículo <ArrowRight size={15} />
                                 </Link>

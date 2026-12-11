@@ -71,7 +71,7 @@ export default async function BlogIndex() {
             {/* Header */}
             <header className="relative py-16 sm:py-20" style={{ background: 'linear-gradient(160deg, #071d30 0%, #10497a 100%)' }}>
                 <div className="container mx-auto px-4 sm:px-6 max-w-5xl">
-                    <Link href="/" className="inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors text-sm mb-8">
+                    <Link href="/" className="inline-flex items-center gap-2 py-2 text-white/70 hover:text-white transition-colors text-sm mb-6">
                         <ArrowLeft size={16} /> {isEnglish ? 'Back to home' : 'Volver al inicio'}
                     </Link>
                     <div className="flex items-center gap-3 mb-4">
@@ -121,7 +121,7 @@ export default async function BlogIndex() {
                                     <p className="text-sm text-gray-600 leading-relaxed mb-5 flex-1">{post.excerpt}</p>
                                     <Link
                                         href={`/blog/${post.slug}`}
-                                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E76B8] hover:gap-2.5 transition-all"
+                                        className="inline-flex items-center gap-1.5 py-2 text-sm font-bold text-[#1E76B8] hover:gap-2.5 transition-all"
                                     >
                                         {isEnglish ? 'Read article' : 'Leer artículo'} <ArrowRight size={15} />
                                     </Link>

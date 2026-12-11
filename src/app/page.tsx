@@ -72,7 +72,7 @@ export default function Home() {
                 <nav aria-label="Breadcrumb">
                     <ol itemScope itemType="https://schema.org/BreadcrumbList">
                         <li itemScope itemType="https://schema.org/ListItem" itemProp="itemListElement">
-                            <a itemProp="item" href="https://www.d2fgestion.com">
+                            <a itemProp="item" href="https://www.d2fgestion.com" tabIndex={-1}>
                                 <span itemProp="name">D2F Consulting Consultoría Empresarial Global</span>
                             </a>
                             <meta itemProp="position" content="1" />
