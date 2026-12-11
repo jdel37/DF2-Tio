@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
+import { appLink } from "@/lib/d2f-app";
 
 const logo = "/images/logo-03-300-dpi.webp";
 
@@ -13,6 +14,8 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
+
+  const loginHref = appLink("/ingresar", { campaign: "menu-web" });
 
   const NAV_ITEMS = [
     { label: t("navbar.inicio"), id: "inicio" },
@@ -114,6 +117,18 @@ export default function Navbar() {
           })}
         </ul>
 
+        {/* Ingresar a la app D2F (solo si la web está conectada con la app) */}
+        {loginHref && (
+          <a
+            href={loginHref}
+            className={`hidden md:inline-flex items-center px-4 py-2.5 rounded-full font-semibold text-sm transition-colors ml-2 ${
+              scrolled ? "text-[#1E76B8] hover:bg-blue-50" : "text-white hover:bg-white/10"
+            }`}
+          >
+            {t("navbar.ingresar", "Ingresar")}
+          </a>
+        )}
+
         {/* CTA BUTTON */}
         <button
           onClick={() => scrollToSection("contacto")}
@@ -191,8 +206,16 @@ export default function Navbar() {
                   initial={{ opacity: 0, x: -16 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: NAV_ITEMS.length * 0.06 }}
-                  className="pt-2"
+                  className="pt-2 space-y-2"
                 >
+                  {loginHref && (
+                    <a
+                      href={loginHref}
+                      className="block w-full py-3 px-4 rounded-full font-semibold text-[#1E76B8] text-center border-2 border-[#1E76B8]"
+                    >
+                      {t("navbar.ingresar", "Ingresar")}
+                    </a>
+                  )}
                   <button
                     onClick={() => scrollToSection("contacto")}
                     className="w-full py-3 px-4 rounded-full font-semibold text-white text-center"

@@ -35,6 +35,7 @@ const Faq = dynamic(() => import('@/components/Faq'), {
 const Contact = dynamic(() => import('@/components/Contact'), {
     loading: () => <SectionSkeleton />,
 });
+const Plans = dynamic(() => import('@/components/Plans'));
 const Footer = dynamic(() => import('@/components/Footer'), {
     loading: () => <SectionSkeleton height="py-10" />,
 });
@@ -83,6 +84,7 @@ export default function Home() {
             </div>
             <About />
             <BusinessLines />
+            <Plans />
             <Team />
             <Clients />
             <Testimonials />
