@@ -110,7 +110,7 @@ export default async function BlogIndex() {
                                     />
                                 </Link>
                                 <div className="flex flex-col flex-1 p-5">
-                                    <div className="flex items-center gap-2 text-xs text-gray-400 mb-3">
+                                    <div className="flex items-center gap-2 text-xs text-gray-500 mb-3">
                                         <Clock size={13} /> {post.readingTime} {isEnglish ? 'read' : 'de lectura'}
                                     </div>
                                     <h2 className="text-lg font-bold text-gray-900 leading-snug mb-2" style={{ fontFamily: 'Poppins, sans-serif' }}>

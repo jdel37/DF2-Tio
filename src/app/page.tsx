@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import dynamic from 'next/dynamic';
+import { MotionConfig } from 'framer-motion';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Clients from '@/components/Clients';
@@ -61,6 +62,8 @@ export default function Home() {
     }, []);
 
     return (
+        // Respeta "reducir movimiento" del sistema (accesibilidad)
+        <MotionConfig reducedMotion="user">
         <main className="min-h-screen bg-white">
             <Navbar />
             <Hero />
@@ -107,5 +110,6 @@ export default function Home() {
                 </svg>
             </a>
         </main>
+        </MotionConfig>
     );
 }
