@@ -94,7 +94,7 @@ const Footer = () => {
                   <a
                     href={`#${link.id}`}
                     onClick={(e) => scrollToSection(link.id, e)}
-                    className="group flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm font-medium"
+                    className="group flex items-center gap-2 py-1 text-white/60 hover:text-white transition-colors text-sm font-medium"
                   >
                     <ChevronRight size={13} className="text-[#DF1021] opacity-0 -ml-3 transition-all duration-300 group-hover:opacity-100 group-hover:ml-0" />
                     <span suppressHydrationWarning>{link.label}</span>
@@ -104,7 +104,7 @@ const Footer = () => {
               <li>
                 <a
                   href="/blog"
-                  className="group flex items-center gap-2 text-white/60 hover:text-white transition-colors text-sm font-medium"
+                  className="group flex items-center gap-2 py-1 text-white/60 hover:text-white transition-colors text-sm font-medium"
                 >
                   <ChevronRight size={13} className="text-[#DF1021] opacity-0 -ml-3 transition-all duration-300 group-hover:opacity-100 group-hover:ml-0" />
                   <span>Blog</span>
@@ -146,12 +146,16 @@ const Footer = () => {
         <div className="w-full h-px bg-gradient-to-r from-transparent via-white/15 to-transparent mb-6" />
 
         {/* Copyright */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/40">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-3 pb-20 md:pb-0 text-xs text-white/60">
           <p suppressHydrationWarning>
-            &copy; {new Date().getFullYear()} D2F. Todos los derechos reservados.
+            {t("footer.copyright", { year: new Date().getFullYear() })}
           </p>
           <p className="flex items-center gap-1.5">
-            {t("footer.madeWith").replace("❤️", "")} <span className="text-[#DF1021] text-base">&hearts;</span> {t("footer.madeWith").includes("❤️") ? "" : ""}
+            {(() => {
+              // El corazón va donde lo pone el texto ("Hecho con ❤️ para..."), no al final
+              const [before, after = ""] = t("footer.madeWith").split("❤️");
+              return <>{before.trim()} <span className="text-[#DF1021] text-base" role="img" aria-label={t("footer.madeWith").startsWith("Made") ? "love" : "amor"}>&hearts;</span> {after.trim()}</>;
+            })()}
           </p>
         </div>
       </div>
