@@ -1,0 +1,5 @@
+# Si encontraste una falla de seguridad en D2F, escríbenos. No pruebes con datos de otras personas.
+Contact: mailto:d2fgestion@gmail.com
+Expires: 2027-06-14T00:00:00.000Z
+Preferred-Languages: es, en
+Canonical: https://d2fgestion.com/.well-known/security.txt

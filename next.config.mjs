@@ -5,18 +5,19 @@ const appImages = appUrl
     : [];
 
 // Política de contenido (OWASP): scripts propios y Google Analytics; el formulario
-// solo habla con este sitio (y con FormSubmit como respaldo); sin marcos ni objetos.
+// solo habla con este sitio (FormSubmit solo si D2F activa ese respaldo); sin marcos ni objetos.
+const formSubmit = process.env.NEXT_PUBLIC_CONTACT_FORMSUBMIT === 'true' ? ' https://formsubmit.co' : '';
 const CSP = [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data:",
-    "connect-src 'self' https://formsubmit.co https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+    `connect-src 'self'${formSubmit} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`,
     "frame-src 'none'",
     "frame-ancestors 'self'",
     "base-uri 'self'",
-    "form-action 'self' https://formsubmit.co",
+    `form-action 'self'${formSubmit}`,
     "object-src 'none'",
 ].join('; ');
 
