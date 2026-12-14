@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useTranslation } from "react-i18next";
+import { openCookiePreferences } from "./CookieConsent";
 import { Instagram, Linkedin, Facebook, MapPin, Mail, Phone, ChevronRight } from 'lucide-react';
 
 const Footer = () => {
@@ -150,6 +151,13 @@ const Footer = () => {
           <p suppressHydrationWarning>
             &copy; {new Date().getFullYear()} D2F. Todos los derechos reservados.
           </p>
+          <button
+            type="button"
+            onClick={openCookiePreferences}
+            className="underline underline-offset-2 hover:text-white transition-colors"
+          >
+            Preferencias de cookies
+          </button>
           <p className="flex items-center gap-1.5">
             {t("footer.madeWith").replace("❤️", "")} <span className="text-[#DF1021] text-base">&hearts;</span> {t("footer.madeWith").includes("❤️") ? "" : ""}
           </p>
