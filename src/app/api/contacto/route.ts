@@ -8,7 +8,8 @@
 // cada mensaje se envía por correo a CONTACT_TO desde el servidor.
 //
 // Si no hay ni app ni correo configurados, o ambos fallan, se contesta 503 con
-// { fallback: true } y el navegador intenta el envío antiguo (FormSubmit).
+// { fallback: true }; el navegador solo intenta FormSubmit si D2F lo activó
+// (NEXT_PUBLIC_CONTACT_FORMSUBMIT=true).
 
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';

@@ -127,7 +127,13 @@ const Contact = () => {
     }
     if (website) return done();
 
-    // 2) Respaldo: envío por correo, como antes
+    // 2) Respaldo por FormSubmit (servicio en EE. UU. sin contrato de datos con D2F):
+    //    apagado salvo que D2F lo active con NEXT_PUBLIC_CONTACT_FORMSUBMIT=true
+    if (process.env.NEXT_PUBLIC_CONTACT_FORMSUBMIT !== 'true') {
+      setFormState('error');
+      setErrorMessage("No pudimos enviar tu mensaje en este momento. Escríbenos a d2fgestion@gmail.com o por WhatsApp.");
+      return;
+    }
     try {
       const response = await fetch("https://formsubmit.co/ajax/d2fgestion@gmail.com", {
         method: "POST",

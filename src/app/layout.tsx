@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
+import CookieConsent from '@/components/CookieConsent';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import './globals.css';
 
@@ -302,23 +302,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 />
             </head>
             <body className="antialiased font-sans overflow-x-hidden w-full relative">
-                {GA_MEASUREMENT_ID && (
-                    <>
-                        <Script
-                            src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-                            strategy="afterInteractive"
-                        />
-                        <Script id="google-analytics" strategy="afterInteractive">
-                            {`
-                                window.dataLayer = window.dataLayer || [];
-                                function gtag(){dataLayer.push(arguments);}
-                                gtag('js', new Date());
-                                gtag('config', '${GA_MEASUREMENT_ID}');
-                            `}
-                        </Script>
-                    </>
-                )}
                 {children}
+                <CookieConsent gaId={GA_MEASUREMENT_ID} />
                 <SpeedInsights />
             </body>
         </html>
