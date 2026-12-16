@@ -10,7 +10,12 @@ import { appLink } from "@/lib/d2f-app";
 const logo = "/images/logo-03-300-dpi.webp";
 
 export default function Navbar() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  // El atributo lang del documento sigue al idioma mostrado (lectores de pantalla y traductor)
+  useEffect(() => {
+    document.documentElement.lang = i18n.language?.startsWith("en") ? "en" : "es";
+  }, [i18n.language]);
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");

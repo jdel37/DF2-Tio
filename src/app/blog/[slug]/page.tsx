@@ -149,9 +149,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             <header className="relative pt-14 pb-10 sm:pt-20 sm:pb-12" style={{ background: 'linear-gradient(160deg, #071d30 0%, #10497a 100%)' }}>
                 <div className="container mx-auto px-4 sm:px-6 max-w-3xl">
                     <nav aria-label="Breadcrumb" className="mb-6 text-sm text-white/60">
-                        <Link href="/" className="hover:text-white transition-colors">{locale === 'en' ? 'Home' : 'Inicio'}</Link>
+                        <Link href="/" className="inline-block py-1 hover:text-white transition-colors">{locale === 'en' ? 'Home' : 'Inicio'}</Link>
                         <span className="mx-2">/</span>
-                        <Link href="/blog" className="hover:text-white transition-colors">Blog</Link>
+                        <Link href="/blog" className="inline-block py-1 hover:text-white transition-colors">Blog</Link>
                     </nav>
                     <div className="flex items-center gap-2 text-xs text-white/60 mb-4">
                         <Clock size={13} /> {post.readingTime} {locale === 'en' ? 'read' : 'de lectura'}
@@ -182,7 +182,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
                 {post.body.map((block, index) => renderBlock(block, index, locale))}
 
                 <div className="mt-12 pt-8 border-t border-gray-100">
-                    <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-bold text-[#1E76B8] hover:gap-3 transition-all">
+                    <Link href="/blog" className="inline-flex items-center gap-2 py-2 text-sm font-bold text-[#1E76B8] hover:gap-3 transition-all">
                         <ArrowLeft size={16} /> {locale === 'en' ? 'See all articles' : 'Ver todos los artículos'}
                     </Link>
                 </div>
